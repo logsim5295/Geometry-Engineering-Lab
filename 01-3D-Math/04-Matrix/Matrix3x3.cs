@@ -50,6 +50,47 @@ namespace _01_3D_Math
                 M13, M23, M33
                 );
         }
+
+        public Matrix3x3 Multiply(Matrix3x3 other)
+        {
+            return new Matrix3x3(
+                M11 * other.M11 + M12 * other.M21 + M13 * other.M31,
+                M11 * other.M12 + M12 * other.M22 + M13 * other.M32,
+                M11 * other.M13 + M12 * other.M23 + M13 * other.M33,
+
+                M21 * other.M11 + M22 * other.M21 + M23 * other.M31,
+                M21 * other.M12 + M22 * other.M22 + M23 * other.M32,
+                M21 * other.M13 + M22 * other.M23 + M23 * other.M33,
+
+                M31 * other.M11 + M32 * other.M21 + M33 * other.M31,
+                M31 * other.M12 + M32 * other.M22 + M33 * other.M32,
+                M31 * other.M13 + M32 * other.M23 + M33 * other.M33
+                );
+        }
+
+        public static Matrix3x3 RotationZ(double angleDegree)
+        {
+            var radian = angleDegree * Math.PI / 180;
+            var cos = Math.Cos(radian);
+            var sin = Math.Sin(radian);
+            return new Matrix3x3(
+                cos, -sin, 0,
+                sin, cos, 0,
+                0, 0, 1
+                );
+        }
+
+        public static Matrix3x3 RotationX(double angleDegree)
+        {
+            var radian = angleDegree * Math.PI / 180;
+            var cos = Math.Cos(radian);
+            var sin = Math.Sin(radian);
+            return new Matrix3x3(
+                1, 0, 0,
+                0, cos, -sin,
+                0, sin, cos
+                );
+        }
         #endregion
     }
 }
