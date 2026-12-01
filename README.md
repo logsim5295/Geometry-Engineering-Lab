@@ -4,7 +4,7 @@ C#과 OpenCascade로 수학·계산 기하·CAD 커널·최적화를 직접 구�
 
 **[학습 Wiki Home](docs/wiki/Home.md)** · [학습 진행도·체크리스트](docs/wiki/Progress.md) · [다음 4주 계획](docs/wiki/Next-4-Weeks.md)
 
-현재는 **Phase 1 · 3D Math**를 학습 중입니다. 2026-11-30 행렬 곱·RotationZ, 30° 왕복 오차와 같은 축 회전 합성을 확인하고 RotationX 코드를 추가했습니다. P1-14는 진행 중이며 완료 8/66을 유지합니다. 다음은 X축 +90° 회전 결과를 직접 예측하는 문제입니다. [학습 기록](docs/wiki/Study-2026-11-30.md)과 [진행도](docs/wiki/Progress.md)를 참고하세요.
+현재는 **Phase 1 · 3D Math**를 학습 중입니다. 2026-12-01 X축 회전, 서로 다른 X/Z축 회전 순서의 차이와 역순·반대 각도 복원을 확인했습니다. P1-14는 진행 중이며 완료 8/66을 유지합니다. 다음은 합성 회전행렬의 전치로 복원하는 예제입니다. [학습 기록](docs/wiki/Study-2026-12-01.md)과 [진행도](docs/wiki/Progress.md)를 참고하세요.
 
 기존 `01-3D-Math` 코드와 `3D-Engineering-Study.slnx` 구조를 유지합니다. 나머지 Phase 폴더는 해당 학습을 시작할 때 추가합니다.
 

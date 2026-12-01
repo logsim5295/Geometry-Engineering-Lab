@@ -34,8 +34,31 @@ var rotation30 = Matrix3x3.RotationZ(30);
 //Console.WriteLine($"복원 오차: {error:E}");
 //Console.WriteLine($"허용오차 이내: {error <= 1e-10}");
 
-var rotation60 = Matrix3x3.RotationZ(60);
-var combined = rotation30.Multiply(rotation60);
+//var rotation60 = Matrix3x3.RotationZ(60);
+//var combined = rotation30.Multiply(rotation60);
 
-var combinedResult = combined.Multiply(new Vector3D(1, 0, 0));
-Console.WriteLine(combinedResult);
+//var combinedResult = combined.Multiply(new Vector3D(1, 0, 0));
+//Console.WriteLine(combinedResult);
+
+//var rotationX90 = Matrix3x3.RotationX(90);
+//var resultX = rotationX90.Multiply(new Vector3D(0, 1, 0));
+//Console.WriteLine(resultX);
+
+var rx = Matrix3x3.RotationX(90);
+var rz = Matrix3x3.RotationZ(90);
+var v = new Vector3D(1, 0, 0);
+
+// Z축 회전 후 X축 회전
+var zThenX = rx.Multiply(rz).Multiply(v);
+
+// X축 회전 후 Z축 회전
+var xThenZ = rz.Multiply(rx).Multiply(v);
+
+Console.WriteLine($"Z축 회전 후 X축 회전: {zThenX}");
+Console.WriteLine($"X축 회전 후 Z축 회전: {xThenZ}");
+
+var undo = Matrix3x3.RotationZ(-90)
+    .Multiply(Matrix3x3.RotationX(-90));
+
+var restored = undo.Multiply(zThenX);
+Console.WriteLine($"복원 결과: {restored}");
